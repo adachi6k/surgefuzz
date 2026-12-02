@@ -238,6 +238,11 @@ struct SurgeFuzzPass : public Pass {
             }
         }
 
+        // A variable signed shift can select any input bit, including the
+        // replicated sign bit. Conservatively follow all bits for A and B.
+        if (cell->type == ID($sshr) && (port_name == ID::A || port_name == ID::B))
+            return DATAFLOW_LEVEL::ALL;
+
         if (cell->type.in(ID($logic_not), ID($add), ID($sub), ID($mul),
                           ID($div), ID($shl), ID($shr), ID($shift),
                           ID($shiftx))) {

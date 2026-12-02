@@ -32,3 +32,8 @@ clean:
 	rm -f $(ANNOTATION).so $(METHOD).so $(ANNOTATION).d $(METHOD).d
 
 .PHONY: all format test_build clean
+
+test-sshr: annotation.so surgefuzz.so
+	sh tests/sshr.sh
+
+.PHONY: test-sshr
